@@ -13,9 +13,11 @@
       "description": "Update Elixir, OTP, and OS versions together in published images",
       "managerFilePatterns": ["/^\\.circleci/config\\.yml$/"],
       "matchStrings": [
-        "(?<currentValue>(?<elixirMinor>\\d+\\.\\d+)\\.\\d+-erlang-(?<otpMajor>\\d+)(?:\\.\\d+){1,4}-(?<osFamily>alpine|ubuntu-[a-z]+)-[\\d.]+)(?:,|\\s|\\])"
+        "(?<currentValue>(?<elixirMinor>\\d+\\.\\d+)\\.\\d+-erlang-(?<otpMajor>\\d+)(?:\\.\\d+){1,4}-(?<osFamily>(?<osName>alpine|ubuntu)(?:-(?<osCodename>[a-z]+))?)-[\\d.]+)(?:,|\\s|\\])"
       ],
-      "datasourceTemplate": "docker",
+      "datasourceTemplate": "custom.hexpm-elixir",
+      // Docker Hub cannot list hexpm/elixir's tags, so ask Bob instead.
+      "registryUrlTemplate": "https://bob.hex.pm/api/docker?repo=hexpm/elixir&elixir_version={{{elixirMinor}}}.&erlang_version={{{otpMajor}}}.&os={{{osName}}}&os_version={{{osCodename}}}&sort=elixir_version,erlang_version,os_version",
       "depTypeTemplate": "beam-image",
       "depNameTemplate": "hexpm/elixir ({{{elixirMinor}}}, OTP {{{otpMajor}}}, {{{osFamily}}})",
       "packageNameTemplate": "hexpm/elixir",
@@ -47,6 +49,11 @@
       "versioningTemplate": "semver"
     }
   ],
+  "customDatasources": {
+    "hexpm-elixir": {
+      "transformTemplates": ["{\"releases\": [tags.{\"version\": tag, \"releaseTimestamp\": built_at}]}"]
+    }
+  },
   "packageRules": [
     {
       "matchManagers": ["custom.regex"],
