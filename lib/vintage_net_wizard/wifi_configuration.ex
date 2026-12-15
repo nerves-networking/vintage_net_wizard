@@ -8,14 +8,21 @@ defmodule VintageNetWizard.WiFiConfiguration do
   Module for working with various WiFi configurations
   """
 
+  alias VintageNetWiFi.WPA2
   alias VintageNetWizard.WiFiConfiguration.Params
 
   @type key_mgmt() :: :none | :wpa_psk | :wpa_eap
 
+  @typedoc """
+  Reasons why the WiFi configuration parameters are invalid
+  """
+  @type param_error() ::
+          :invalid_ssid | :password_required | :user_required | WPA2.invalid_passphrase_error()
+
   @doc """
   Make a network config from a JSON request from the `VintageNetWizard` client
   """
-  @spec json_to_network_config(map()) :: {:ok, map()} | {:error, Params.param_error()}
+  @spec json_to_network_config(map()) :: {:ok, map()} | {:error, param_error()}
   def json_to_network_config(%{"key_mgmt" => "none"} = params) do
     case Params.ssid_from_params(params) do
       {:ok, ssid} ->
