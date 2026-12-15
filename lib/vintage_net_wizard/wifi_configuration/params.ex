@@ -2,14 +2,12 @@ defmodule VintageNetWizard.WiFiConfiguration.Params do
   @moduledoc false
 
   alias VintageNetWiFi.WPA2
-
-  @type param_error() ::
-          :invalid_ssid | :password_required | :user_required | WPA2.invalid_passphrase_error()
+  alias VintageNetWizard.WiFiConfiguration
 
   @doc """
   Get the ssid form the configuration params
   """
-  @spec ssid_from_params(map()) :: {:ok, String.t()} | {:error, param_error()}
+  @spec ssid_from_params(map()) :: {:ok, String.t()} | {:error, WiFiConfiguration.param_error()}
   def ssid_from_params(%{"ssid" => nil}), do: {:error, :invalid_ssid}
   def ssid_from_params(%{"ssid" => ssid}), do: {:ok, ssid}
   def ssid_from_params(_), do: {:error, :invalid_ssid}
@@ -33,8 +31,9 @@ defmodule VintageNetWizard.WiFiConfiguration.Params do
 
   By default this will use `VintageNetWiFi.WPA2.validate_passphrase/1`
   """
-  @spec password_from_params(map(), (String.t() -> :ok | {:error, param_error() | any()})) ::
-          {:ok, String.t()} | {:error, param_error()}
+  @spec password_from_params(map(), (String.t() ->
+                                       :ok | {:error, WiFiConfiguration.param_error() | any()})) ::
+          {:ok, String.t()} | {:error, WiFiConfiguration.param_error()}
   def password_from_params(params, validate \\ &validate_password/1)
 
   def password_from_params(%{"password" => password}, validator) do
@@ -49,7 +48,7 @@ defmodule VintageNetWizard.WiFiConfiguration.Params do
   @doc """
   Try to get the user field from the parameters
   """
-  @spec user_from_params(map()) :: {:ok, String.t()} | {:error, param_error()}
+  @spec user_from_params(map()) :: {:ok, String.t()} | {:error, WiFiConfiguration.param_error()}
   def user_from_params(%{"user" => nil}), do: {:error, :user_required}
   def user_from_params(%{"user" => user}), do: {:ok, user}
   def user_from_params(_), do: {:error, :user_required}
@@ -57,14 +56,14 @@ defmodule VintageNetWizard.WiFiConfiguration.Params do
   @doc """
   The default function used to valid a password
   """
-  @spec validate_password(String.t()) :: :ok | {:error, param_error()}
+  @spec validate_password(String.t()) :: :ok | {:error, WiFiConfiguration.param_error()}
   def validate_password(nil), do: {:error, :password_required}
   def validate_password(password), do: WPA2.validate_passphrase(password)
 
   @doc """
   Validate enterprise passwords
   """
-  @spec validate_peap_password(String.t()) :: :ok | {:error, param_error()}
+  @spec validate_peap_password(String.t()) :: :ok | {:error, WiFiConfiguration.param_error()}
   def validate_peap_password(nil), do: {:error, :password_required}
   def validate_peap_password(""), do: {:error, :password_required}
   def validate_peap_password(_pw), do: :ok
