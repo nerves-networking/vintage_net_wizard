@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.5.0 - 2026-12-15
+
+* Changed
+  * Switch the web server from Cowboy to Bandit. Projects that used Cowboy
+    through VintageNetWizard need to add it as their own dependency. (@joshk)
+  * Require Elixir 1.15 or later
+  * Fix Elixir 1.19 warnings
+
+* Added
+  * Support custom EEx templates and static files with the `:templates_path`
+    and `:static_files_path` options (@joshk)
+
 ## v0.4.17 - 2024-06-05
 
 * Changed
