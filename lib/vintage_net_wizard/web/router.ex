@@ -4,6 +4,7 @@
 # SPDX-FileCopyrightText: 2019 Jonathan Merriweather
 # SPDX-FileCopyrightText: 2019 Matt Ludwigs
 # SPDX-FileCopyrightText: 2023 Masatoshi Nishiguchi
+# SPDX-FileCopyrightText: 2025 Josh Kalderimis
 #
 # SPDX-License-Identifier: Apache-2.0
 #

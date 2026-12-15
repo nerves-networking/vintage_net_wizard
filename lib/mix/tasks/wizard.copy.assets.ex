@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2025 Josh Kalderimis
+#
+# SPDX-License-Identifier: Apache-2.0
+#
 defmodule Mix.Tasks.Wizard.Copy.Assets do
   @shortdoc "Copies templates and static files for easy customization"
 

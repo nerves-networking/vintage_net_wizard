@@ -1,3 +1,8 @@
+<%#
+  SPDX-FileCopyrightText: 2019 Jonathan Merriweather
+
+  SPDX-License-Identifier: Apache-2.0
+%>
 <HTML>
   <HEAD>
     <TITLE>Captive Portal</TITLE>
