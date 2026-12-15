@@ -12,6 +12,8 @@ path = [
  "REUSE.toml",
  "mix.exs",
  "mix.lock",
+ "example/.formatter.exs",
+ "example/.gitignore",
  "example/mix.exs",
  "example/mix.lock"
 ]
@@ -38,3 +40,14 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "None"
 SPDX-License-Identifier = "CC0-1.0"
 
+[[annotations]]
+path = "priv/static/css/bootstrap.min.css"
+precedence = "aggregate"
+SPDX-FileCopyrightText = ["2011-2019 The Bootstrap Authors", "2011-2019 Twitter, Inc."]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "priv/static/js/Sortable.min.js"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2019 All contributors to Sortable"
+SPDX-License-Identifier = "MIT"

@@ -4,6 +4,7 @@
 # SPDX-FileCopyrightText: 2022 Connor Rigby
 # SPDX-FileCopyrightText: 2022 Jean-Francois Cloutier
 # SPDX-FileCopyrightText: 2023 Masatoshi Nishiguchi
+# SPDX-FileCopyrightText: 2025 Josh Kalderimis
 #
 # SPDX-License-Identifier: Apache-2.0
 #

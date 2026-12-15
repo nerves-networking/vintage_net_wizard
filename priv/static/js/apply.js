@@ -1,3 +1,9 @@
+// SPDX-FileCopyrightText: 2019 Frank Hunleth
+// SPDX-FileCopyrightText: 2019 Matt Ludwigs
+// SPDX-FileCopyrightText: 2020 Jon Carstens
+//
+// SPDX-License-Identifier: Apache-2.0
+//
 "use strict";
 
 function applyConfiguration(title, button_color) {
