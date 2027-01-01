@@ -34,8 +34,8 @@ defmodule VintageNetWizard do
     * `:on_exit` - `{module, function, args}` tuple specifying callback to perform after stopping the server.
     * `:ssl` - A Keyword list of `:ssl.tls_server_options`. See `Plug.SSL.configure/1`.
     * `:ui` - A subset of UI configuration for title, title color, and button color.
-    * `:templates_path` - Customize where to find the templates used by the wizard. See `Mix.Tasks.Wizard.Copy.Assets`.
-    * `:static_files_path` - Customize where static files are served from. See `Mix.Tasks.Wizard.Copy.Assets`.
+    * `:templates_path` - Directory containing the EEx templates for the wizard's pages. Replaces all of the default templates. See `Mix.Tasks.Wizard.Copy.Assets`.
+    * `:static_files_path` - Directory containing the CSS, JavaScript, and other static files to serve. Replaces all of the default files. See `Mix.Tasks.Wizard.Copy.Assets`.
   """
   @spec run_wizard([Endpoint.opt()]) :: :ok | {:error, String.t()}
   def run_wizard(opts \\ []) do
