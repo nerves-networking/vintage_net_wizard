@@ -110,6 +110,38 @@ VintageNetWizard.run_wizard(
 Each configuration option is optional and will fall back to
 `VintageNetWizard`s default colors and title.
 
+### Custom frontend
+
+To use your own HTML, CSS, and JavaScript, copy the default files to
+`priv/vintage_net_wizard` in your project:
+
+```sh
+mix wizard.copy.assets
+```
+
+Edit the copies, and then pass their locations to the wizard:
+
+```elixir
+VintageNetWizard.run_wizard(
+  templates_path: Application.app_dir(:my_app, ["priv", "vintage_net_wizard", "templates"]),
+  static_files_path: Application.app_dir(:my_app, ["priv", "vintage_net_wizard", "static"])
+)
+```
+
+Replace `:my_app` with your application's name. Each path replaces the whole
+default directory, so keep any files that your pages still need. To change only
+the styling, edit the files in `static` and leave out `:templates_path`.
+
+Static files are served from `/`. For example, `static/images/logo.svg` is at
+`/images/logo.svg`. Include all fonts, scripts, and styles in your project, since
+phones usually can't reach the Internet while connected to the wizard.
+
+To preview your changes without a device, use the [mock backend](#backends) and
+refresh the page after each edit.
+
+See `Mix.Tasks.Wizard.Copy.Assets` for the page that each template renders and
+the variables it can use. Pages can also use the [JSON API](json-api.md).
+
 ### DNS in AP-mode
 
 When the wizard is running, users go to either `http://192.168.0.1/` or
@@ -180,6 +212,22 @@ the way of development and can be disabled by using the
 config :vintage_net_wizard,
   backend: VintageNetWizard.Backend.Mock
 ```
+
+To run the wizard on your computer with the mock backend, also add the following
+to your host configuration, such as `config/host.exs`:
+
+```elixir
+config :vintage_net,
+  resolvconf: "/dev/null",
+  persistence: VintageNet.Persistence.Null
+
+config :vintage_net_wizard,
+  port: 4001,
+  captive_portal: false
+```
+
+Then run `iex -S mix`, call `VintageNetWizard.run_wizard/1`, and go to
+[http://localhost:4001/](http://localhost:4001/).
 
 ### Captive Portal
 
